@@ -2,7 +2,7 @@
 
 # FA608FM OpenCore EFI
 
-**An OpenCore EFI suite for FA608FM**
+**An OpenCore EFI suite for FA608FM.**
 
 AMD Ryzen 9 9955HX · NVIDIA RTX 5060 Laptop · Intel AX210
 
