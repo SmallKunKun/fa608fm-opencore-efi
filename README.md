@@ -33,7 +33,7 @@ AMD Ryzen 9 9955HX · Radeon 610M + RTX 5060 Laptop · Intel AX210
 | SMBIOS 机型 | `MacBookPro16,2` |
 | 引导 | OpenCore，以 [1401](https://github.com/nullmoth/1401) 生成的 EFI 为基线深度定制 |
 
-本仓库 EFI 已在测试 U 盘逐项验证通过，并同步到内置 NVMe EFI 分区（关闭 `-v` 跑码、关闭 OpenCore 与 `RembrandtGfx` 落盘日志）。记录截至 2026 年 12 月 21 日。
+本仓库 EFI 已在测试 U 盘逐项验证通过，并同步到内置 NVMe EFI 分区（关闭 `-v` 跑码、关闭 OpenCore 与 `RembrandtGfx` 落盘日志）。记录截至 2026 年 12 月 22 日。
 
 > [!NOTE]
 > 适配结论仅适用于以上硬件与 BIOS 混合输出（MSHybrid）组合。BIOS 固件版本、无线网卡型号或显示器接口变化都可能影响结果。
@@ -53,6 +53,7 @@ AMD Ryzen 9 9955HX · Radeon 610M + RTX 5060 Laptop · Intel AX210
 | **电池与充电器** | 加入 `SSDT-ACPWR.aml`（`_PSR` 重命名为 `XPSR`），从 EC `ACIN` 读取电源状态。 | 拔插适配器实时准确识别电池 / 交流电状态。 |
 | **扬声器、耳机与显示器音频** | `AppleALC.kext`（ALC256 layout-id 13）+ `NMHDA.kext`（`nmhdavol=1`）。 | 内置扬声器、3.5 mm 耳机、HDMI/DP 外接显示器音频均正常。 |
 | **USB** | 保留 `USBToolBox.kext`、`UTBDefault.kext`、`SSDT-USB-Reset.aml`、`SSDT-USBX.aml`。 | 常用 USB 端口可用。 |
+| **AMD-V 硬件虚拟化（`RyzenHV`）** | 集成 [ryzen-hypervisor.framework](https://github.com/OverlordDev/ryzen-hypervisor.framework) `RyzenHV.kext` 0.7.8，并在 `boot-args` 加入 `rhv_enable_svm=1 rhv_allow_users=1 rhv_hv=1`（需配合 `rhv-info hv sysctl 1` 或开机 LaunchAgent 将 `kern.hv_support` 置 `1`）。 | 9955HX 全部 32 逻辑核心 AMD-V / SVM + NPT 均已激活，QEMU `-accel hvf` 与 **VirtualBox 7.2.22** 实测成功安装并运行 Windows 10（Zen 5 在 VirtualBox 需设置 `--cpu-profile "Intel Core i7-6700K"` 以避开 `MSR 0x48/0x49` 拒绝，且关闭 3D 加速）。 |
 | **无白字、无落盘日志** | 移除 `-v`，设置 `Misc → Debug → Target = 0`、`SysReport = False`，并加入 `-rmbnodisklog`。 | 静默苹果 Logo 启动，不向磁盘写入 OpenCore 或 `RembrandtGfx` 日志文件。 |
 
 ### 已知限制
@@ -107,6 +108,7 @@ OpenCore 启动菜单已精简为两个紧邻入口（位于 `Macintosh HD` 右�
 
 - **[OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)**、**[Lilu](https://github.com/acidanthera/Lilu)**、**[VirtualSMC](https://github.com/acidanthera/VirtualSMC)**、**[WhateverGreen](https://github.com/acidanthera/WhateverGreen)**、**[AppleALC](https://github.com/acidanthera/AppleALC)**、**[NVMeFix](https://github.com/acidanthera/NVMeFix)**、**[RestrictEvents](https://github.com/acidanthera/RestrictEvents)**：OpenCore 引导与核心驱动。
 - **[raphael-610m-gfx](https://github.com/Yangcheng811/raphael-610m-gfx)**：`RembrandtGfx.kext` 上游源码（AMD Radeon 610M / 680M macOS 核显驱动）。
+- **[ryzen-hypervisor.framework](https://github.com/OverlordDev/ryzen-hypervisor.framework)**：`RyzenHV.kext`（基于 AMD-V / SVM 的 macOS `Hypervisor.framework` 实现）。
 - **[NullMoth 1401](https://github.com/nullmoth/1401)** 与 **[NullMoth NVIDIA 驱动](https://github.com/nullmoth/nvidia-macos-driver)**：RTX 5060 Laptop 的 macOS 驱动、`NMHDA` 与初始 EFI 基线。
 - **[OpenIntelWireless](https://github.com/OpenIntelWireless/itlwm)**、**ForbiddenItlwm**、**BTLEAdvFixup**：Intel AX210 Wi-Fi、蓝牙与隔空投送支持。
 - **[USBToolBox](https://github.com/USBToolBox/tool)**：USB 端口定制。

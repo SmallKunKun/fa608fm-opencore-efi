@@ -2410,6 +2410,24 @@
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>RyzenHV.kext</string>
+				<key>Comment</key>
+				<string>RyzenHV 0.7.8 AMD-V Hypervisor.framework provider</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/RyzenHV</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
 		</array>
 		<key>Block</key>
 		<array>
@@ -3670,7 +3688,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>debug=0x100 keepsyms=1 -vi2c-force-polling -btleadv -btleadvnodupfilter nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 nmhdavol=1 -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnodmubpoll -rmbnodisklog</string>
+				<string>debug=0x100 keepsyms=1 -vi2c-force-polling -btleadv -btleadvnodupfilter nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 gfxrst=4 nmhdavol=1 -rmbnousb4sleep -rmbnohalt -rmbnomode2 -rmbnosleep -rmbnodispsleep -rmbnolinkwatch -rmbnodmubpoll -rmbnodisklog rhv_enable_svm=1 rhv_allow_users=1 rhv_hv=1</string>
 				<key>csr-active-config</key>
 				<data>
 				QwoAAA==
@@ -3759,7 +3777,6 @@
 			<integer>3841</integer>
 			<key>ROM</key>
 			<data>
-			AAAAAAAA
 			</data>
 			<key>SpoofVendor</key>
 			<true/>
